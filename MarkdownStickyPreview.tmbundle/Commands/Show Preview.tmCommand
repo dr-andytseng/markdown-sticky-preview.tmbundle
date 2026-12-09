@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>autoRefresh</key>
+	<array>
+		<string>DocumentChanged</string>
+	</array>
+	<key>beforeRunningCommand</key>
+	<string>nop</string>
+	<key>command</key>
+	<string>#!/bin/sh
+# Prefer the macOS system Ruby; fall back to ruby on PATH.
+RUBY=/System/Library/Frameworks/Ruby.framework/Versions/Current/usr/bin/ruby
+[ -x "$RUBY" ] || RUBY="$(command -v ruby)"
+exec "$RUBY" "$TM_BUNDLE_SUPPORT/bin/preview.rb"
+</string>
+	<key>input</key>
+	<string>document</string>
+	<key>inputFormat</key>
+	<string>text</string>
+	<key>name</key>
+	<string>Show Preview</string>
+	<key>outputCaret</key>
+	<string>afterOutput</string>
+	<key>outputFormat</key>
+	<string>html</string>
+	<key>outputLocation</key>
+	<string>newWindow</string>
+	<key>scope</key>
+	<string>text.html.markdown</string>
+	<key>uuid</key>
+	<string>A66542BA-F3AB-4BEF-8446-B9969538B2EA</string>
+	<key>version</key>
+	<integer>2</integer>
+</dict>
+</plist>
